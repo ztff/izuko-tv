@@ -44,7 +44,7 @@ import me.him188.ani.app.domain.media.fetch.AndroidSearchDispatcher
 import me.him188.ani.app.domain.torrent.service.AniTorrentService
 import me.him188.ani.app.domain.torrent.service.PikPakCacheServiceController
 import me.him188.ani.app.domain.torrent.service.TorrentServiceConnectionManager
-import me.him188.ani.app.platform.AndroidLoggingConfigurator
+import me.him188.ani.app.platform.ReleaseLoggingOverrides
 import me.him188.ani.app.platform.DevSwitches
 import me.him188.ani.app.platform.DevSwitchesAndroid
 import me.him188.ani.app.platform.PreviousExits
@@ -122,7 +122,7 @@ class AniApplication : Application() {
         val startupTimeMonitor = StartupTimeMonitor()
 
         val logsDir = applicationContext.getLogsDir().absolutePath
-        AndroidLoggingConfigurator.configure(logsDir)
+        ReleaseLoggingOverrides.configure(logsDir, BuildConfig.DEBUG) // fork: 正式包异步 + INFO, 见 ReleaseLoggingOverrides
         AppStartupTasks.printVersions()
         if (currentProcess == packageName) PreviousExits.log(this)
         if (currentProcess == packageName) SeekPreviewCrashMarker.checkPreviousRun(this)
